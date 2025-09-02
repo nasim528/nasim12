@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>3 Step Box</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 50px;
+      background: #f3f4f6;
+    }
+    .box {
+      background: white;
+      border-radius: 12px;
+      padding: 30px;
+      max-width: 400px;
+      margin: auto;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+    button {
+      margin-top: 20px;
+      padding: 12px 20px;
+      font-size: 16px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      background: #2563eb;
+      color: white;
+    }
+    button:hover {
+      background: #1d4ed8;
+    }
+    .hidden {
+      display: none;
+    }
+    img {
+      max-width: 100%;
+      border-radius: 12px;
+      margin-top: 20px;
+    }
+    .error {
+      color: red;
+      margin-top: 15px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="box">
+    <!-- Step 1 -->
+    <div id="step1">
+      <button onclick="showError()">Let's Go</button>
+      <p id="error" class="error hidden">Error! Please Try Again.</p>
+      <button id="tryAgain" class="hidden" onclick="goToStep2()">Try Again</button>
+    </div>
+
+    <!-- Step 2 -->
+    <div id="step2" class="hidden">
+      <button onclick="goToStep3()">Open</button>
+    </div>
+
+    <!-- Step 3 -->
+    <div id="step3" class="hidden">
+      <h2> I LOVE YOU 😻</h2>
+      <img src="alabu.jpeg" alt="Opened Box Image">
+    </div>
+  </div>
+
+  <script>
+    function showError() {
+      document.getElementById("error").classList.remove("hidden");
+      document.getElementById("tryAgain").classList.remove("hidden");
+    }
+
+    function goToStep2() {
+      document.getElementById("step1").classList.add("hidden");
+      document.getElementById("step2").classList.remove("hidden");
+    }
+
+    function goToStep3() {
+      document.getElementById("step2").classList.add("hidden");
+      document.getElementById("step3").classList.remove("hidden");
+    }
+  </script>
+
+</body>
+</html>
